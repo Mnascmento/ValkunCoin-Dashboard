@@ -164,7 +164,7 @@ footer{margin:56px 0 36px;padding-top:18px;border-top:1px solid var(--line);disp
   </section>
 
   <footer>
-    <span>Dados do GoHighLevel · subconta Valkun Coin</span>
+    <span>Dados da Fluxzee · conta ValkunCoin</span>
     <span>Painel por Full Funnel</span>
   </footer>
 </main>
@@ -186,7 +186,7 @@ const tot = Object.fromEntries(keys.map(k => [k, VD.campaigns.reduce((s, c) => s
 
 // KPIs
 const K = [
-  {l: 'Leads na base', v: nf(VD.base), s: 'contatos na subconta'},
+  {l: 'Leads na base', v: nf(VD.base), s: 'contatos na conta'},
   {l: 'Responderam o e-mail', v: nf(VD.responded), s: pf(pct(VD.responded, VD.base), 2) + ' da base', hl: 1},
   {l: 'Cancelaram a campanha', v: nf(VD.cancelled), s: 'retirados do envio de e-mails'},
   {l: 'Taxa de abertura', v: pf(pct(tot.opened, tot.delivered), 2), s: nf(tot.opened) + ' aberturas · todas as campanhas'},

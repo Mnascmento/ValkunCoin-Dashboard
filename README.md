@@ -1,6 +1,6 @@
 # Painel de Reativação · ValkunCoin
 
-Dashboard da campanha de reativação por e-mail da ValkunCoin, com dados da subconta **Valkun Coin** no GoHighLevel.
+Dashboard da campanha de reativação por e-mail da ValkunCoin, com dados da conta **ValkunCoin** na Fluxzee.
 
 O painel mostra:
 
@@ -12,7 +12,7 @@ O painel mostra:
 
 ## Como atualizar
 
-1. Edite os números em `scripts/raw_data.py` com os dados atuais do GHL.
+1. Edite os números em `scripts/raw_data.py` com os dados atuais da Fluxzee.
 2. Rode `python3 scripts/build.py` para gravar os dados no `index.html`.
 3. Faça commit e push. O GitHub Pages publica sozinho.
 

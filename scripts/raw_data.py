@@ -1,8 +1,8 @@
-# Dados brutos do painel da ValkunCoin — editar a cada atualização (fonte: GoHighLevel, subconta Valkun Coin)
+# Dados brutos do painel da ValkunCoin — editar a cada atualização (fonte: Fluxzee, conta ValkunCoin)
 UPDATED = "09/12/2026 23:40"
 
 # Contagens de contatos
-BASE_TOTAL = 6548            # total de contatos na subconta
+BASE_TOTAL = 6548            # total de contatos na conta
 TAG_IMPORT = 6546            # tag valkun_leads_mkt_131126 (base importada)
 TAG_RESPONDEU = 15           # tag respondeu_email
 TAG_CANCELOU = 0             # tag cancelou_campanha_reativacao
