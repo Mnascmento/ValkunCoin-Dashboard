@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050807">
+<meta name="robots" content="noindex">
+<title>Painel de Reativação · ValkunCoin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050807;--bg2:#0A100D;--card:#0C1310;--card2:#101914;--line:rgba(220,255,236,.08);--line2:rgba(220,255,236,.14);
+  --ink:#EEF4F1;--mute:#93A19A;--dim:#5F6E67;
+  --g:#2BE39B;--g2:#1FB97C;--g3:rgba(43,227,155,.14);--glow:rgba(43,227,155,.28);
+  --warn:#F2B84B;--bad:#F2685C;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14.5px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;
+  background-image:radial-gradient(900px 420px at 50% -120px,rgba(43,227,155,.16),transparent 70%),radial-gradient(1px 1px at 12% 18%,rgba(43,227,155,.5),transparent),radial-gradient(1px 1px at 82% 9%,rgba(43,227,155,.4),transparent),radial-gradient(1px 1px at 68% 34%,rgba(43,227,155,.35),transparent),radial-gradient(1px 1px at 24% 52%,rgba(43,227,155,.3),transparent),radial-gradient(1px 1px at 91% 61%,rgba(43,227,155,.3),transparent);
+  background-repeat:no-repeat}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+/* header */
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(10px);background:rgba(5,8,7,.72);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font:700 17px "Inter Tight",sans-serif;letter-spacing:-.01em}
+.brand b{color:var(--g);font-weight:700}
+.hright{display:flex;align-items:center;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--mute);white-space:nowrap}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g)}
+.cta{background:var(--g);color:#03140C;font:600 13px Inter,sans-serif;border-radius:999px;padding:8px 14px;text-decoration:none;box-shadow:0 0 24px var(--glow);white-space:nowrap}
+/* hero */
+.hero{text-align:center;padding:54px 0 30px}
+.hero h1{font:700 clamp(34px,5.4vw,58px)/1.02 "Inter Tight",sans-serif;letter-spacing:-.035em;margin:14px 0 12px}
+.hero h1 span{background:linear-gradient(90deg,#B8F7DC,var(--g));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);max-width:620px;margin:0 auto;font-size:15.5px}
+.lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:8px}
+.kpi{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;position:relative;overflow:hidden}
+.kpi.hl{border-color:rgba(43,227,155,.35);box-shadow:0 0 0 1px rgba(43,227,155,.08),0 10px 40px -20px var(--glow)}
+.kpi .v{font:700 30px/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+.kpi.hl .v{color:var(--g)}
+.kpi .s{font-size:12.5px;color:var(--mute)}
+/* sections */
+section{margin-top:44px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h2{font:600 22px "Inter Tight",sans-serif;letter-spacing:-.02em;margin:4px 0 0}
+.note{font-size:12.5px;color:var(--mute)}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+/* campaigns */
+.cgrid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.5fr);gap:16px;align-items:start}
+.clist{display:flex;flex-direction:column;gap:10px}
+.citem{appearance:none;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);cursor:pointer;font:inherit;transition:border-color .15s,background .15s}
+.citem:hover{border-color:var(--line2);background:var(--card2)}
+.citem[aria-pressed=true]{border-color:rgba(43,227,155,.55);background:linear-gradient(180deg,rgba(43,227,155,.08),var(--card));box-shadow:0 0 30px -14px var(--glow)}
+.citem .n{font:600 15px "Inter Tight",sans-serif;letter-spacing:-.01em}
+.citem .d{font-size:12px;color:var(--mute);margin-top:2px}
+.citem .row{display:flex;gap:16px;margin-top:10px;font-size:12.5px;color:var(--mute)}
+.citem .row b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.citem.all .n{color:var(--g)}
+.dhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.dhead h3{font:600 20px "Inter Tight",sans-serif;letter-spacing:-.02em;margin:4px 0 2px}
+.dhead .pv{color:var(--mute);font-size:13px}
+.tag{display:inline-block;font-size:11.5px;border:1px solid rgba(43,227,155,.4);color:var(--g);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.funnel{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.fr{display:grid;grid-template-columns:120px 1fr 120px;align-items:center;gap:12px}
+.fr .k{font-size:13px;color:var(--mute)}
+.bar{height:30px;background:rgba(220,255,236,.04);border-radius:8px;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--g2),var(--g));min-width:3px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.fr .val{text-align:right;font-variant-numeric:tabular-nums}
+.fr .val b{font:600 16px "Inter Tight",sans-serif}
+.fr .val small{display:block;font-size:11.5px;color:var(--mute)}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.mini>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(0,0,0,.15)}
+.mini .v{font:600 20px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;margin-top:4px}
+.mini .v.warn{color:var(--warn)}.mini .v.bad{color:var(--bad)}
+.mini small{display:block;font-size:11.5px;color:var(--mute)}
+/* countries */
+.g2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:stretch}
+.clist2{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.cr{display:grid;grid-template-columns:28px 150px 1fr 64px;align-items:center;gap:12px}
+.flag{font-size:20px;line-height:1}
+.cr .nm{font-size:14px}
+.cr .nm small{display:block;color:var(--dim);font-size:11.5px}
+.cr .bar{height:12px;border-radius:6px}
+.cr .bar i{border-radius:6px}
+.cr .ct{text-align:right;font-variant-numeric:tabular-nums}
+.cr .ct b{font:600 15px "Inter Tight",sans-serif}
+.cr .ct small{color:var(--mute);font-size:11.5px;margin-left:4px}
+.big{font:700 56px/1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--g);margin:10px 0 6px}
+.facts{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:10px}
+.facts li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:10px;font-size:13.5px;color:var(--mute)}
+.facts li b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+/* base health */
+.stack{display:flex;height:22px;border-radius:999px;overflow:hidden;margin:16px 0 14px;background:rgba(220,255,236,.04)}
+.stack i{height:100%}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.legend div{display:flex;gap:10px;align-items:flex-start}
+.legend span{width:10px;height:10px;border-radius:3px;margin-top:5px;flex:none}
+.legend b{display:block;font:600 18px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.legend small{color:var(--mute);font-size:12px}
+footer{margin:56px 0 36px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--dim);font-size:12px}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}.cgrid,.g2{grid-template-columns:1fr}.legend{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.wrap{padding:0 16px}.kpis{grid-template-columns:repeat(2,1fr)}.kpi .v{font-size:25px}.pill.hide-s,.cta{display:none}.fr{grid-template-columns:84px 1fr 92px;gap:8px}.mini{grid-template-columns:repeat(2,1fr)}.cr{grid-template-columns:24px 110px 1fr 54px;gap:8px}.legend{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hbar">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#2BE39B" stroke-width="2"/><path d="M9 11l7 12 7-12" fill="none" stroke="#2BE39B" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M13.2 11l2.8 4.8 2.8-4.8" fill="#2BE39B"/></svg>
+      <span>Valkun<b>Coin</b></span>
+    </div>
+    <div class="hright">
+      <span class="pill hide-s"><i></i>Painel de reativação · CRM</span>
+      <a class="cta" href="https://valkuncoin.com/" target="_blank" rel="noopener">Ver o site</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="pill"><i></i><span id="upd">Atualizado</span></span>
+    <h1>Reativação da base.<br><span>Quem ainda está com a gente.</span></h1>
+    <p>Acompanhamento da campanha de e-mails da ValkunCoin: tamanho da base, quem respondeu, de onde são, quem saiu e o desempenho de cada envio.</p>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section id="campanhas">
+    <div class="sh">
+      <div><div class="lbl mono">E-mail marketing</div><h2>Campanhas enviadas</h2></div>
+      <div class="note">Clique numa campanha para ver os detalhes</div>
+    </div>
+    <div class="cgrid">
+      <div class="clist" id="clist" role="group" aria-label="Campanhas"></div>
+      <div class="card" id="cdet" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="paises">
+    <div class="sh">
+      <div><div class="lbl mono">Tag respondeu_email</div><h2>De onde são os leads que responderam</h2></div>
+      <div class="note">País identificado pelo DDI do telefone</div>
+    </div>
+    <div class="g2">
+      <div class="card"><div class="clist2" id="ctry"></div></div>
+      <div class="card" id="resp"></div>
+    </div>
+  </section>
+
+  <section id="base">
+    <div class="sh">
+      <div><div class="lbl mono">Saúde da base</div><h2>Como está a lista hoje</h2></div>
+    </div>
+    <div class="card">
+      <div class="stack" id="stack" role="img"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Dados do GoHighLevel · subconta Valkun Coin</span>
+    <span>Painel por Full Funnel</span>
+  </footer>
+</main>
+
+<script>
+const VD = {"updated":"09/12/2026 23:40","base":6548,"imported":6546,"responded":15,"cancelled":0,"invalid":1591,"respondedWithPhone":15,"countries":[{"ddi":"+234","iso":"NG","name":"Nigéria","n":5},{"ddi":"+213","iso":"DZ","name":"Argélia","n":2},{"ddi":"+237","iso":"CM","name":"Camarões","n":1},{"ddi":"+261","iso":"MG","name":"Madagascar","n":1},{"ddi":"+258","iso":"MZ","name":"Moçambique","n":1},{"ddi":"+254","iso":"KE","name":"Quênia","n":1},{"ddi":"+252","iso":"SO","name":"Somália","n":1},{"ddi":"+255","iso":"TZ","name":"Tanzânia","n":1},{"ddi":"+380","iso":"UA","name":"Ucrânia","n":1},{"ddi":"+27","iso":"ZA","name":"África do Sul","n":1}],"campaigns":[{"id":"AQBdRTAmVJYIs82W9k4M","name":"What VLKC is today","subject":"What VLKC is today","preview":"What already exists, with no promises.","created":"2026-12-03","done":"2026-12-06","stats":{"sent":4172,"delivered":4154,"opened":63,"clicked":21,"unsubscribed":0,"complained":0,"bounced":18,"replied":0}},{"id":"vJsnqbDrbf20TWjnQEau","name":"Do you still want to hear from ValkunCoin?","subject":"Do you still want to hear from ValkunCoin?","preview":"Confirm in 30 seconds, or leave the list with one click.","created":"2026-12-02","done":"2026-12-03","stats":{"sent":5281,"delivered":3710,"opened":57,"clicked":11,"unsubscribed":1,"complained":0,"bounced":1573,"replied":0}}]};
+const nf = n => n.toLocaleString('pt-BR');
+const pf = (n, d = 1) => (isFinite(n) ? n : 0).toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d}) + '%';
+const pct = (a, b) => b ? a / b * 100 : 0;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dt = s => { const [y, m, d] = s.split('-'); return `${d}/${m}/${y}`; };
+const flag = iso => iso ? iso.toUpperCase().replace(/./g, c => String.fromCodePoint(127397 + c.charCodeAt(0))) : '🌐';
+
+document.getElementById('upd').textContent = 'Atualizado em ' + VD.updated;
+
+// soma de todas as campanhas
+const keys = ['sent','delivered','opened','clicked','unsubscribed','complained','bounced','replied'];
+const tot = Object.fromEntries(keys.map(k => [k, VD.campaigns.reduce((s, c) => s + (c.stats[k] || 0), 0)]));
+
+// KPIs
+const K = [
+  {l: 'Leads na base', v: nf(VD.base), s: 'contatos na subconta'},
+  {l: 'Responderam o e-mail', v: nf(VD.responded), s: pf(pct(VD.responded, VD.base), 2) + ' da base', hl: 1},
+  {l: 'Cancelaram a campanha', v: nf(VD.cancelled), s: 'retirados do envio de e-mails'},
+  {l: 'Taxa de abertura', v: pf(pct(tot.opened, tot.delivered), 2), s: nf(tot.opened) + ' aberturas · todas as campanhas'},
+  {l: 'Taxa de cliques', v: pf(pct(tot.clicked, tot.delivered), 2), s: nf(tot.clicked) + ' cliques · todas as campanhas'},
+  {l: 'E-mails inválidos', v: nf(VD.invalid), s: pf(pct(VD.invalid, VD.base)) + ' da base'},
+];
+document.getElementById('kpis').innerHTML = K.map(k =>
+  `<div class="kpi${k.hl ? ' hl' : ''}"><div class="lbl mono">${k.l}</div><div class="v">${k.v}</div><div class="s">${k.s}</div></div>`).join('');
+
+// Campanhas
+const camps = [...VD.campaigns].sort((a, b) => b.done.localeCompare(a.done));
+const ALL = {id: 'all', name: 'Todas as campanhas', subject: 'Soma de ' + camps.length + ' envios', preview: '', stats: tot, all: 1};
+const list = [ALL, ...camps];
+let sel = camps[0] ? camps[0].id : 'all';
+
+function renderList() {
+  document.getElementById('clist').innerHTML = list.map(c => {
+    const s = c.stats;
+    const when = c.all ? 'Visão consolidada' : 'Criada em ' + dt(c.created) + ' · concluída em ' + dt(c.done);
+    return `<button class="citem${c.all ? ' all' : ''}" data-id="${c.id}" aria-pressed="${c.id === sel}">
+      <div class="n">${esc(c.name)}</div><div class="d">${when}</div>
+      <div class="row"><span>Entregues <b>${nf(s.delivered)}</b></span><span>Abertura <b>${pf(pct(s.opened, s.delivered), 2)}</b></span><span>Cliques <b>${pf(pct(s.clicked, s.delivered), 2)}</b></span></div>
+    </button>`;
+  }).join('');
+  document.querySelectorAll('.citem').forEach(b => b.onclick = () => { sel = b.dataset.id; renderList(); renderDet(); });
+}
+function renderDet() {
+  const c = list.find(x => x.id === sel), s = c.stats;
+  const steps = [
+    ['Enviados', s.sent, 'base do envio'],
+    ['Entregues', s.delivered, pf(pct(s.delivered, s.sent)) + ' dos enviados'],
+    ['Abertos', s.opened, pf(pct(s.opened, s.delivered), 2) + ' dos entregues'],
+    ['Cliques', s.clicked, pf(pct(s.clicked, s.delivered), 2) + ' dos entregues'],
+  ];
+  const mx = s.sent || 1;
+  const bounce = pct(s.bounced, s.sent);
+  document.getElementById('cdet').innerHTML = `
+    <div class="dhead"><div><div class="lbl mono">${c.all ? 'Consolidado' : 'Assunto'}</div><h3>${esc(c.all ? c.name : c.subject)}</h3>
+      <div class="pv">${esc(c.all ? c.subject : c.preview)}</div></div>
+      ${c.all ? '' : `<span class="tag">Enviada · ${dt(c.done)}</span>`}</div>
+    <div class="funnel">${steps.map(([k, v, sub]) => `
+      <div class="fr"><div class="k">${k}</div><div class="bar"><i style="width:${Math.max(pct(v, mx), .6)}%"></i></div>
+      <div class="val"><b>${nf(v)}</b><small>${sub}</small></div></div>`).join('')}</div>
+    <div class="mini">
+      <div><div class="lbl mono">Não entregues</div><div class="v ${bounce > 5 ? 'bad' : bounce > 2 ? 'warn' : ''}">${nf(s.bounced)}</div><small>${pf(bounce, 2)} de rejeição</small></div>
+      <div><div class="lbl mono">Descadastros</div><div class="v">${nf(s.unsubscribed)}</div><small>${pf(pct(s.unsubscribed, s.delivered), 2)} dos entregues</small></div>
+      <div><div class="lbl mono">Spam</div><div class="v">${nf(s.complained)}</div><small>reclamações</small></div>
+      <div><div class="lbl mono">Respostas</div><div class="v">${nf(s.replied)}</div><small>respostas por e-mail</small></div>
+    </div>`;
+}
+renderList(); renderDet();
+
+// Países
+const mxc = Math.max(...VD.countries.map(c => c.n), 1);
+const totc = VD.countries.reduce((s, c) => s + c.n, 0);
+document.getElementById('ctry').innerHTML = VD.countries.map(c => `
+  <div class="cr"><span class="flag" aria-hidden="true">${flag(c.iso)}</span>
+  <div class="nm">${esc(c.name)}<small class="mono">${c.ddi}</small></div>
+  <div class="bar"><i style="width:${pct(c.n, mxc)}%"></i></div>
+  <div class="ct"><b>${c.n}</b><small>${pf(pct(c.n, totc), 0)}</small></div></div>`).join('');
+const lead = VD.countries[0];
+document.getElementById('resp').innerHTML = `
+  <div class="lbl mono">Responderam o e-mail</div>
+  <div class="big">${nf(VD.responded)}</div>
+  <div class="note">leads com a tag <span class="mono">respondeu_email</span></div>
+  <ul class="facts">
+    <li>Países diferentes <b>${VD.countries.length}</b></li>
+    ${lead ? `<li>País com mais respostas <b>${flag(lead.iso)} ${esc(lead.name)} · ${lead.n}</b></li>` : ''}
+    <li>Com telefone para identificar o país <b>${VD.respondedWithPhone} de ${VD.responded}</b></li>
+    <li>Taxa de resposta sobre a base <b>${pf(pct(VD.responded, VD.base), 2)}</b></li>
+  </ul>`;
+
+// Saúde da base
+const active = Math.max(VD.base - VD.invalid - VD.responded - VD.cancelled, 0);
+const parts = [
+  ['Responderam', VD.responded, 'var(--g)'],
+  ['Sem resposta (ativos)', active, '#2A4A3B'],
+  ['E-mails inválidos', VD.invalid, 'var(--bad)'],
+  ['Cancelaram', VD.cancelled, 'var(--warn)'],
+];
+document.getElementById('stack').innerHTML = parts.map(([l, v, c]) => v ? `<i style="width:${Math.max(pct(v, VD.base), .5)}%;background:${c}" title="${l}: ${nf(v)}"></i>` : '').join('');
+document.getElementById('stack').setAttribute('aria-label', parts.map(([l, v]) => `${l}: ${nf(v)}`).join(', '));
+document.getElementById('legend').innerHTML = parts.map(([l, v, c]) =>
+  `<div><span style="background:${c}"></span><div><b>${nf(v)}</b><small>${l} · ${pf(pct(v, VD.base))}</small></div></div>`).join('');
+</script>
+</body>
+</html>
