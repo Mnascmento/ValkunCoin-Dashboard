@@ -1,25 +1,51 @@
 # Dados brutos do painel da ValkunCoin — editar a cada atualização (fonte: Fluxzee, conta ValkunCoin)
-UPDATED = "09/12/2026 20:23"
+UPDATED = "15/12/2026 23:53"
 
 # Contagens de contatos
-BASE_TOTAL = 6548            # total de contatos na conta
+BASE_TOTAL = 6549            # total de contatos na conta
 TAG_IMPORT = 6546            # tag valkun_leads_mkt_131126 (base importada)
-TAG_RESPONDEU = 15           # tag respondeu_email
-TAG_CANCELOU = 0             # tag cancelou_campanha_reativacao
+TAG_RESPONDEU = 26           # tag respondeu_email
+TAG_CANCELOU = 4             # tag cancelou_campanha_reativacao
 TAG_INVALIDOS = 1591         # tag emails_invalidos
 
-# DDI dos telefones dos leads com a tag respondeu_email (só o código, sem o número)
-DDI_RESPONDEU = ["252", "254", "234", "234", "261", "255", "234", "380", "213", "213", "258", "27", "237", "234", "234"]
+# DDI dos telefones dos leads que responderam o formulário (só o código, sem o número; testes internos excluídos)
+DDI_RESPONDEU = ["258", "234", "234", "234", "234", "213", "234", "261", "255", "27", "254", "237", "380",
+                 "213", "252", "254", "234", "251", "234", "234", "234", "351", "20", "91", "212", "260"]
 
-# Campanhas de e-mail: (nome, assunto, pré-visualização, criada, concluída, stats)
+# Campanhas de e-mail enviadas: (nome, assunto, pré-visualização, criada, concluída, stats). Mais recentes primeiro.
 CAMPAIGNS = [
+    dict(id="rOa2wUAFQN7LbtLSJdKv", name="Scams and official channels: how to protect yourself",
+         subject="Scams and official channels: how to protect yourself",
+         preview="What we never ask for, and how to make sure it's really ValkunCoin.", created="2026-12-10", done="2026-12-15",
+         stats=dict(sent=5689, delivered=5607, opened=70, clicked=7, unsubscribed=1, complained=0,
+                    bounced=82, replied=0)),
+    dict(id="MhV2GIjaCMXKimS4w3Z6", name="Your 3-minute safety checklist · respondentes",
+         subject="Your 3-minute safety checklist",
+         preview="Five habits that keep your crypto safe.", created="2026-12-10", done="2026-12-13",
+         stats=dict(sent=24, delivered=23, opened=11, clicked=1, unsubscribed=0, complained=0,
+                    bounced=1, replied=0)),
+    dict(id="ltpIWErjUcTvHUilu6WQ", name="Digital wallets: where your VLKC is stored",
+         subject="Digital wallets: where your VLKC is stored",
+         preview="And the golden rule for keeping it safe.", created="2026-12-10", done="2026-12-12",
+         stats=dict(sent=5695, delivered=5615, opened=85, clicked=22, unsubscribed=1, complained=0,
+                    bounced=80, replied=0)),
+    dict(id="FfHszNIQ4fl85ttZ2S3z", name="Thanks — you're all set · respondentes",
+         subject="Thanks, {{contact.first_name}} — you're all set",
+         preview="Here's what you can expect from us from now on.", created="2026-12-10", done="2026-12-10",
+         stats=dict(sent=15, delivered=15, opened=8, clicked=1, unsubscribed=1, complained=0,
+                    bounced=0, replied=0)),
+    dict(id="GWjmgQfeaNDySsPhyv7t", name="How VLKC works on the Solana network",
+         subject="How VLKC works on the Solana network",
+         preview="No jargon: where the token lives and how it moves.", created="2026-12-10", done="2026-12-10",
+         stats=dict(sent=4140, delivered=4134, opened=70, clicked=11, unsubscribed=1, complained=0,
+                    bounced=6, replied=1)),
     dict(id="AQBdRTAmVJYIs82W9k4M", name="What VLKC is today", subject="What VLKC is today",
          preview="What already exists, with no promises.", created="2026-12-03", done="2026-12-06",
-         stats=dict(sent=4172, delivered=4154, opened=63, clicked=21, unsubscribed=0, complained=0,
+         stats=dict(sent=4172, delivered=4154, opened=81, clicked=23, unsubscribed=0, complained=0,
                     bounced=18, replied=0)),
     dict(id="vJsnqbDrbf20TWjnQEau", name="Do you still want to hear from ValkunCoin?",
          subject="Do you still want to hear from ValkunCoin?",
          preview="Confirm in 30 seconds, or leave the list with one click.", created="2026-12-02", done="2026-12-03",
-         stats=dict(sent=5281, delivered=3710, opened=57, clicked=11, unsubscribed=1, complained=0,
+         stats=dict(sent=5281, delivered=3710, opened=61, clicked=12, unsubscribed=1, complained=0,
                     bounced=1573, replied=0)),
 ]
