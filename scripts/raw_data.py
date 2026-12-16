@@ -1,5 +1,5 @@
 # Dados brutos do painel da ValkunCoin — editar a cada atualização (fonte: Fluxzee, conta ValkunCoin)
-UPDATED = "15/12/2026 23:53"
+UPDATED = "16/12/2026 07:58"
 
 # Contagens de contatos
 BASE_TOTAL = 6549            # total de contatos na conta
@@ -14,10 +14,15 @@ DDI_RESPONDEU = ["258", "234", "234", "234", "234", "213", "234", "261", "255", 
 
 # Campanhas de e-mail enviadas: (nome, assunto, pré-visualização, criada, concluída, stats). Mais recentes primeiro.
 CAMPAIGNS = [
+    dict(id="TfagyjOuslJvHGo3IlQK", name="Before you start: what you'll need · respondentes",
+         subject="Before you start: what you'll need",
+         preview="A short checklist to prepare, calmly.", created="2026-12-15", done="2026-12-16",
+         stats=dict(sent=22, delivered=21, opened=3, clicked=1, unsubscribed=0, complained=0,
+                    bounced=1, replied=0)),
     dict(id="rOa2wUAFQN7LbtLSJdKv", name="Scams and official channels: how to protect yourself",
          subject="Scams and official channels: how to protect yourself",
          preview="What we never ask for, and how to make sure it's really ValkunCoin.", created="2026-12-10", done="2026-12-15",
-         stats=dict(sent=5689, delivered=5607, opened=70, clicked=7, unsubscribed=1, complained=0,
+         stats=dict(sent=5689, delivered=5607, opened=79, clicked=8, unsubscribed=1, complained=0,
                     bounced=82, replied=0)),
     dict(id="MhV2GIjaCMXKimS4w3Z6", name="Your 3-minute safety checklist · respondentes",
          subject="Your 3-minute safety checklist",
@@ -41,11 +46,11 @@ CAMPAIGNS = [
                     bounced=6, replied=1)),
     dict(id="AQBdRTAmVJYIs82W9k4M", name="What VLKC is today", subject="What VLKC is today",
          preview="What already exists, with no promises.", created="2026-12-03", done="2026-12-06",
-         stats=dict(sent=4172, delivered=4154, opened=81, clicked=23, unsubscribed=0, complained=0,
+         stats=dict(sent=4172, delivered=4154, opened=82, clicked=23, unsubscribed=0, complained=0,
                     bounced=18, replied=0)),
     dict(id="vJsnqbDrbf20TWjnQEau", name="Do you still want to hear from ValkunCoin?",
          subject="Do you still want to hear from ValkunCoin?",
-         preview="Confirm in 30 seconds, or leave the list with one click.", created="2026-12-02", done="2026-12-03",
+         preview="Confirm in 30 seconds, or leave the list with one click.", created="2026-12-01", done="2026-12-03",
          stats=dict(sent=5281, delivered=3710, opened=61, clicked=12, unsubscribed=1, complained=0,
                     bounced=1573, replied=0)),
 ]
