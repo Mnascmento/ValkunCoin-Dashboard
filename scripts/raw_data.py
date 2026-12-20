@@ -1,5 +1,5 @@
 # Dados brutos do painel da ValkunCoin — editar a cada atualização (fonte: Fluxzee, conta ValkunCoin)
-UPDATED = "19/12/2026 07:58"
+UPDATED = "20/12/2026 07:59"
 
 # Contagens de contatos
 BASE_TOTAL = 6549            # total de contatos na conta
@@ -17,12 +17,12 @@ CAMPAIGNS = [
     dict(id="4JNnNcMNbQD0KVzpi9Oe", name="Setting up a Solana wallet, step by step · respondentes",
          subject="Setting up a Solana wallet, step by step",
          preview="The first practical step, done safely.", created="2026-12-15", done="2026-12-19",
-         stats=dict(sent=22, delivered=21, opened=1, clicked=0, unsubscribed=0, complained=0,
+         stats=dict(sent=22, delivered=21, opened=5, clicked=2, unsubscribed=0, complained=0,
                     bounced=1, replied=0)),
     dict(id="l5JzonerLXyt6TMaT7O2", name="Let's talk honestly about risk",
          subject="Let's talk honestly about risk",
          preview="What to consider before any decision.", created="2026-12-15", done="2026-12-18",
-         stats=dict(sent=4126, delivered=4111, opened=20, clicked=2, unsubscribed=0, complained=0,
+         stats=dict(sent=4126, delivered=4111, opened=26, clicked=2, unsubscribed=0, complained=0,
                     bounced=15, replied=0)),
     dict(id="TfagyjOuslJvHGo3IlQK", name="Before you start: what you'll need · respondentes",
          subject="Before you start: what you'll need",
@@ -32,7 +32,7 @@ CAMPAIGNS = [
     dict(id="rOa2wUAFQN7LbtLSJdKv", name="Scams and official channels: how to protect yourself",
          subject="Scams and official channels: how to protect yourself",
          preview="What we never ask for, and how to make sure it's really ValkunCoin.", created="2026-12-10", done="2026-12-15",
-         stats=dict(sent=5689, delivered=5607, opened=125, clicked=12, unsubscribed=2, complained=0,
+         stats=dict(sent=5689, delivered=5607, opened=131, clicked=12, unsubscribed=2, complained=0,
                     bounced=82, replied=0)),
     dict(id="MhV2GIjaCMXKimS4w3Z6", name="Your 3-minute safety checklist · respondentes",
          subject="Your 3-minute safety checklist",
@@ -42,7 +42,7 @@ CAMPAIGNS = [
     dict(id="ltpIWErjUcTvHUilu6WQ", name="Digital wallets: where your VLKC is stored",
          subject="Digital wallets: where your VLKC is stored",
          preview="And the golden rule for keeping it safe.", created="2026-12-10", done="2026-12-12",
-         stats=dict(sent=5695, delivered=5615, opened=97, clicked=24, unsubscribed=1, complained=0,
+         stats=dict(sent=5695, delivered=5615, opened=99, clicked=24, unsubscribed=1, complained=0,
                     bounced=80, replied=0)),
     dict(id="FfHszNIQ4fl85ttZ2S3z", name="Thanks — you're all set · respondentes",
          subject="Thanks, {{contact.first_name}} — you're all set",
@@ -56,11 +56,11 @@ CAMPAIGNS = [
                     bounced=6, replied=1)),
     dict(id="AQBdRTAmVJYIs82W9k4M", name="What VLKC is today", subject="What VLKC is today",
          preview="What already exists, with no promises.", created="2026-12-03", done="2026-12-06",
-         stats=dict(sent=4172, delivered=4154, opened=86, clicked=24, unsubscribed=1, complained=0,
+         stats=dict(sent=4172, delivered=4154, opened=88, clicked=24, unsubscribed=1, complained=0,
                     bounced=18, replied=0)),
     dict(id="vJsnqbDrbf20TWjnQEau", name="Do you still want to hear from ValkunCoin?",
          subject="Do you still want to hear from ValkunCoin?",
          preview="Confirm in 30 seconds, or leave the list with one click.", created="2026-12-01", done="2026-12-03",
-         stats=dict(sent=5281, delivered=3710, opened=64, clicked=12, unsubscribed=1, complained=0,
+         stats=dict(sent=5281, delivered=3710, opened=65, clicked=12, unsubscribed=1, complained=0,
                     bounced=1573, replied=0)),
 ]
